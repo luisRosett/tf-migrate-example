@@ -2,7 +2,7 @@
 
 Este repositorio es un ejemplo mínimo: **una instancia EC2** cuyo estado de Terraform se guarda en un **bucket S3**. El tutorial explica cómo mover ese estado a un **workspace de HCP Terraform** con [`tfm`](https://hashicorp-services.github.io/tfm/), la herramienta de migración de HashiCorp Services, **sin destruir ni recrear la instancia**.
 
-> **Aviso:** la documentación de `tfm` indica que su migración de Terraform Community Edition a HCP Terraform (`tfm core …`) está **deprecada** en favor de [`tf-migrate`](https://developer.hashicorp.com/terraform/cloud-docs/migrate/tf-migrate). Sigue funcionando, pero no recibe nuevas funcionalidades. Este tutorial está probado contra **tfm v0.17.0**.
+> **Aviso:** la documentación de `tfm` indica que su migración de Terraform Community Edition a HCP Terraform (`tfm core …`) está **deprecada** en favor de [`tf-migrate`](https://developer.hashicorp.com/terraform/cloud-docs/migrate/tf-migrate). Sigue funcionando, pero no recibe nuevas funcionalidades. Este tutorial está escrito para **tfm v0.17.0**.
 
 ```
 ANTES                                           DESPUÉS
@@ -72,7 +72,7 @@ Una `t3.micro` y un bucket S3 casi vacío durante el tutorial: céntimos. La sec
 
 ## 2. Preparar el repositorio en una organización de GitHub
 
-Haz un *fork* (o copia) de este repositorio **dentro de una organización de GitHub** y clónalo:
+Haz un *fork* (o copia) de [este repositorio](https://github.com/Luis-Demos/tf-migrate-example) **dentro de una organización de GitHub de tu empresa** y clónalo:
 
 ```bash
 git clone https://github.com/<ORG_GITHUB>/tf-migrate-example.git
@@ -110,7 +110,7 @@ Anota la salida `bucket_name`, por ejemplo `tf-migrate-example-state-happy-otter
 
 ### 4.1 Configurar el backend
 
-Edita `backend.tf` y pon tu bucket (y la región, si la cambiaste):
+Edita `backend.tf`, sustituye `REPLACE_ME` por tu `bucket_name` (y ajusta la región, si la cambiaste):
 
 ```hcl
 terraform {
@@ -406,7 +406,7 @@ Con un workspace VCS-driven, el CLI permite `plan` (especulativo) pero no `apply
 | macOS: *"tfm" cannot be opened* | Binario no firmado | `xattr -d com.apple.quarantine tfm` |
 | `clone`: 404 / no encuentra el repositorio | `github_organization` es un usuario, no una organización | Mueve el repo a una organización de GitHub |
 | `clone`: `Directory … already exists, skipping clone` | Quedan clones de una ejecución anterior | `./tfm core cleanup` y vuelve a clonar |
-| `getstate`: falla `terraform init` | Sin credenciales de AWS o bucket incorrecto en `backend.tf` | `aws sts get-caller-identity`; revisa que `backend.tf` esté pusheado con el bucket correcto |
+| `getstate`: falla `terraform init` | Sin credenciales de AWS, o `backend.tf` sigue con `REPLACE_ME` / bucket incorrecto | `aws sts get-caller-identity`; revisa que `backend.tf` esté pusheado con el bucket correcto |
 | `create-workspaces`: `Failed to create workspace tf-migrate-example` | Ya existe un workspace con ese nombre (p. ej. de una prueba anterior) | Bórralo en HCP Terraform o úsalo, y continúa con `upload-state` |
 | `link-vcs`: `Repository doesn't exist or isn't accessible` | La conexión VCS (`vcs_provider_id`) no tiene acceso al repo: autorización revocada o la organización de GitHub no ha aprobado la OAuth App | Reconecta el provider en *Settings → Version Control → Providers* o usa otra conexión con acceso |
 | `remove-backend`: `No new branches were created` | El backend no está en un `.tf` de la raíz del repo | Mantén `backend.tf` en la raíz |
