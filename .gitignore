@@ -1,50 +1,55 @@
-# Local .terraform directories
+# Directorios locales de Terraform
 **/.terraform/*
 
-# State files
+# Ficheros de estado (el estado vive en S3 y, tras la migración, en HCP Terraform)
 *.tfstate
 *.tfstate.*
 
-# Crash log files
+# Logs de errores
 crash.log
 crash.*.log
 
-# Variable files that may contain secrets
+# Ficheros de variables que pueden contener secretos
 *.tfvars
 *.tfvars.json
-!example.tfvars
+
+# Lock files (se regeneran con terraform init)
 .terraform.lock.hcl
 
-# Override files (local-only)
+# Ficheros override (solo locales)
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Plan output files
+# Planes
 *.tfplan
 tfplan
 
-# CLI configuration files
+# Configuración del CLI
 .terraformrc
 terraform.rc
 
-# tf-migrate generated files
-_hcp-migrate-configs/
-_hcp-migrate-configs/*
-_hcp-migrate-configs*/*
+# Secretos locales
+.env
+.env.*
 
+# Herramientas locales que NO deben subirse (contienen tokens o son binarios)
+.tfm.hcl
+tfm
+terraform_config_metadata.json
+luisRosett/
 
-# Editor / OS files
+# Editor / SO
 .DS_Store
 .idea/
 .vscode/
 *.swp
 
-# Env files and local secrets
-.env
-.env.
+# Nota: `tf-migrate prepare` añade aquí sus propias reglas para _hcp-migrate-configs/
+
 # These lines were added by the tf-migrate CLI tool
+_hcp-migrate-configs/
 _hcp-migrate-configs-*/
 !_hcp-migrate-configs*/terraform.tfstate
 .terraform.lock.*
